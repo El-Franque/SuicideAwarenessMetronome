@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Darkroom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- HEADER -->
+
+        <header>
+            <h1>THE DARKROOM</h1>
+            <p>INTERACTIVE SOUND PROJECT</p>
+        </header>
+
+
+        <!-- EXPANDABLE TABS -->
+
+        <section class="tabs">
+
+            <div class="tab">
+                <button class="tab-button">
+                    Information
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div class="tab-content">
+                    <p>Your information paragraph goes here.</p>
+                </div>
+            </div>
+
+            <div class="tab">
+                <button class="tab-button">
+                    Instructions
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div class="tab-content">
+                    <p>Your instructions paragraph goes here.</p>
+                </div>
+            </div>
+
+            <div class="tab">
+                <button class="tab-button">
+                    About
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div class="tab-content">
+                    <p>Your about paragraph goes here.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SOUND BUTTONS -->
+
+        <section class="sound-buttons">
+
+            <button class="sound-button" id="sound1">
+                Play Sound 1
+            </button>
+
+            <button class="sound-button" id="sound2">
+                Play Sound 2
+            </button>
+
+            <button class="sound-button sync-button" id="soundSort">
+                Sync Sounds
+            </button>
+
+        </section>
+
+
+        <!-- TIME COMPRESSION -->
+
+        <section class="speed-control">
+
+            <h3>TIME COMPRESSION</h3>
+
+            <div class="slider-container">
+
+                <input
+                    type="range"
+                    id="multiplierSlider"
+                    min="0"
+                    max="1000"
+                    step="1"
+                    value="0"
+                >
+
+                <span id="sliderMarker" class="slider-marker"></span>
+
+            </div>
+
+            <div class="preset-buttons">
+
+                <button class="preset-button" data-value="1">1×</button>
+
+                <button class="preset-button" data-value="2">2×</button>
+
+                <button class="preset-button" data-value="10">10×</button>
+
+                <input
+                    type="number"
+                    id="customMultiplier"
+                    value="1"
+                    min="1"
+                    max="1000"
+                    step="any"
+                >
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
