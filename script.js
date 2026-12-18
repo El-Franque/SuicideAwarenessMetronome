@@ -35,6 +35,12 @@ tabs.forEach(tab => {
    SOUND SETTINGS
 ================================================ */
 
+// Sound volume settings (0.0 - 1.0)
+const soundVolumes = {
+    sound1: 1.00, // 100% volume
+    sound2: 1.50  // 150% volume
+};
+
 // Original real-world timing
 const sound2Interval = 44000;
 const sound1Divisions = 20;
@@ -74,7 +80,7 @@ const syncDuration = 750;
 
 const audioContext = new AudioContext();
 
-function playBeep(frequency) {
+function playBeep(frequency, volume) {
 
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
@@ -82,7 +88,7 @@ function playBeep(frequency) {
     oscillator.frequency.value = frequency;
     oscillator.type = "sine";
 
-    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
 
     gain.gain.exponentialRampToValueAtTime(
         0.001,
@@ -117,12 +123,12 @@ function runSoundTimer() {
     if (sound2Turn && sounds.sound2.active) {
 
         // Sound 2 takes priority
-        playBeep(sounds.sound2.frequency);
+        playBeep(sounds.sound2.frequency, soundVolumes.sound2);
 
     } else if (sounds.sound1.active) {
 
         // Sound 1 plays on all other ticks
-        playBeep(sounds.sound1.frequency);
+        playBeep(sounds.sound1.frequency, soundVolumes.sound1);
 
     }
 
